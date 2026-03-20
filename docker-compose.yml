@@ -1,0 +1,29 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER:     smart_routing
+      POSTGRES_PASSWORD: smart_routing
+      POSTGRES_DB:       smart_routing
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./migrations/001_initial_schema.sql:/docker-entrypoint-initdb.d/001_initial_schema.sql
+
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file: .env
+    environment:
+      POSTGRES_DSN: postgresql://smart_routing:smart_routing@postgres:5432/smart_routing
+    depends_on:
+      - postgres
+    volumes:
+      - /tmp/smart_routing_uploads:/tmp/smart_routing_uploads
+
+volumes:
+  pgdata:
