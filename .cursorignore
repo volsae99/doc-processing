@@ -13,7 +13,7 @@ __pycache__/
 *.csv
 *.jsonl
 *.pdf
-*.md
+
 # (Keep your .py files, but ignore the raw data used for RAG)
 postgres_data/
 pg_data/
