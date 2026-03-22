@@ -1,0 +1,13 @@
+# Heavy build artifacts
+dist/
+build/
+out/
+
+# Documentation or assets that bloat context
+docs/assets/
+*.pdf
+*.svg
+
+# Large data files
+*.json
+*.csv
