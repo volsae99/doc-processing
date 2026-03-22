@@ -1,0 +1,46 @@
+# --- 1. Python & AI Backend ---
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# --- 2. Vector Store & Data ---
+# Crucial: Don't let Cursor index large raw data files or DB dumps
+*.csv
+*.jsonl
+*.pdf
+*.md
+# (Keep your .py files, but ignore the raw data used for RAG)
+postgres_data/
+pg_data/
+vector_indices/
+
+# --- 3. Frontend (Angular/React) ---
+node_modules/
+dist/
+.angular/
+.next/
+build/
+*.log
+package-lock.json
+yarn.lock
+
+# --- 4. DevOps & Environment ---
+.git/
+.docker/
+.idea/
+.vscode/
+*.env
+*.env.*
+# Ignore large docker layers if they are in the root
+docker/volumes/
+
+# --- 5. Documentation & Assets ---
+# Ignore heavy assets that don't help with coding logic
+assets/
+images/
+site/
